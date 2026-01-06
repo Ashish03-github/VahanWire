@@ -4,6 +4,8 @@ import {
   StyleSheet,
   TextInput,
   TextInputProps,
+  StyleProp,
+  ViewStyle,
 } from 'react-native';
 import React from 'react';
 import { normalizeFonts, scale, scaleVertical } from '@/theme/theme.scale';
@@ -13,19 +15,21 @@ import useTheme from '../hooks/useTheme';
 interface AppInputProps extends TextInputProps {
   label: string;
   error?: string;
+  inputWrapperStyle?: StyleProp<ViewStyle>;
 }
 const AppInput: React.FC<AppInputProps> = ({
   label,
   value,
   error,
   placeholder,
+  inputWrapperStyle,
   onChangeText,
   ...props
 }) => {
   const { Colors } = useTheme();
   const styles = React.useMemo(() => stylesFn(Colors), [Colors]);
   return (
-    <View style={styles.inputWrapper}>
+    <View style={[styles.inputWrapper, inputWrapperStyle]}>
       <Text style={styles.inputLabel}>{label}</Text>
       <TextInput
         value={value}

@@ -1,31 +1,40 @@
-import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-  Pressable,
-} from 'react-native';
-import React from 'react';
+import { View, Text, StyleSheet, Pressable } from 'react-native';
+import React, { useMemo } from 'react';
 import useTheme from '@/common/hooks/useTheme';
 import { ThemeColors } from '@/theme/theme.colors';
 import { normalizeFonts, scale, scaleVertical } from '@/theme/theme.scale';
 import { AppIcon } from '@/common/components';
 import { useNavigation } from '@react-navigation/native';
-import { RoleCardProps } from './components.type';
+
+type RoleType = 'User' | 'Provider' | 'type';
+
+interface RoleCardProps {
+  role: RoleType;
+  iconName?: string;
+  name?: string;
+  location?: string;
+  to?: string;
+}
 
 const RoleCard: React.FC<RoleCardProps> = ({
-  iconName = 'user-large',
   role,
+  iconName = 'user-large',
+  name,
+  location,
+  to,
 }) => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
   const { Colors } = useTheme();
-  const styles = React.useMemo(() => stylesFn(Colors), [Colors]);
+  const styles = useMemo(() => stylesFn(Colors), [Colors]);
+
+  const isTypeRole = role === 'type';
 
   const navigateTo = () => {
     role === 'User'
       ? navigation.navigate('ServiceDetailsScreen')
       : navigation.navigate('RequestsScreen');
   };
+
   return (
     <Pressable onPress={navigateTo} style={styles.container}>
       <View style={styles.roleIconWrapper}>
@@ -33,8 +42,19 @@ const RoleCard: React.FC<RoleCardProps> = ({
           <AppIcon name={iconName} color={Colors.grey} />
         </View>
       </View>
+
       <View style={styles.roleDetailsContainer}>
-        <Text style={styles.roleText}>{role}</Text>
+        {isTypeRole ? (
+          <>
+            {name && <Text style={styles.roleText}>{name}</Text>}
+            {location && (
+              <Text style={styles.otherText}>Location: {location}</Text>
+            )}
+            {to && <Text style={styles.otherText}>To: {to}</Text>}
+          </>
+        ) : (
+          <Text style={styles.roleText}>{role}</Text>
+        )}
       </View>
     </Pressable>
   );
@@ -50,7 +70,6 @@ const stylesFn = (Colors: ThemeColors) =>
       backgroundColor: Colors.white,
       borderColor: Colors.superLightGrey,
       flexDirection: 'row',
-      justifyContent: 'center',
       alignItems: 'center',
       marginTop: scale(45),
     },
@@ -74,7 +93,13 @@ const stylesFn = (Colors: ThemeColors) =>
     },
     roleText: {
       fontSize: normalizeFonts(22),
+      lineHeight: scale(24),
       fontWeight: '500',
+    },
+    otherText: {
+      fontSize: normalizeFonts(14),
+      lineHeight: scale(20),
+      color: Colors.grey,
     },
   });
 

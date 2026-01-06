@@ -1,4 +1,4 @@
-import { View, StyleSheet, ViewProps, StatusBar } from 'react-native';
+import { View, StyleSheet, ViewProps } from 'react-native';
 import React from 'react';
 import { ThemeColors } from '../../theme/theme.colors';
 import useTheme from '../hooks/useTheme';
@@ -6,15 +6,20 @@ import { scale } from '../../theme/theme.scale';
 import AppButton from './AppButton';
 import AppHeader from './AppHeader';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import AppBottomSheet from './AppBottomSheet';
 
 interface AppContainerProps extends ViewProps {
-  children: React.ReactNode;
+  children?: React.ReactNode;
   buttonLabel?: string | null;
   screenHeadings: string | null;
   onPress?: () => void;
   isLoginModalVisible?: boolean;
   onModalClose?: () => void;
   canGoBack?: boolean;
+
+  bottomSheetLabel?: string;
+  bottomSheetContent?: React.ReactNode;
+  bottomSheetHeight?: number;
 }
 
 const AppContainer: React.FC<AppContainerProps> = ({
@@ -23,9 +28,22 @@ const AppContainer: React.FC<AppContainerProps> = ({
   screenHeadings,
   onPress,
   canGoBack = false,
+
+  bottomSheetContent,
+  bottomSheetLabel,
+  bottomSheetHeight,
 }) => {
+  const bottomSheetRef = React.useRef<AppBottomSheet>(null);
   const { Colors } = useTheme();
   const styles = React.useMemo(() => stylesFn(Colors), [Colors]);
+
+  const handleButtonPress = () => {
+    if (bottomSheetContent) {
+      bottomSheetRef.current?.open();
+    } else {
+      onPress?.();
+    }
+  };
 
   return (
     <SafeAreaView style={styles.containerWrapper}>
@@ -35,13 +53,18 @@ const AppContainer: React.FC<AppContainerProps> = ({
 
         {buttonLabel ? (
           <View style={styles.buttonContainer}>
-            <AppButton
-              title={buttonLabel}
-              onPress={onPress ? onPress : () => {}}
-            />
+            <AppButton title={buttonLabel} onPress={handleButtonPress} />
           </View>
         ) : null}
       </View>
+
+      <AppBottomSheet
+        visible={bottomSheetLabel ? true : false}
+        label={bottomSheetLabel}
+        height={bottomSheetHeight}
+      >
+        {bottomSheetContent}
+      </AppBottomSheet>
     </SafeAreaView>
   );
 };
