@@ -1,6 +1,5 @@
-export type RootStackParamList = {
-  ProductsScreen: undefined;
-  ProductDetails: { productId: string };
-  CartScreen: undefined;
-  OrdersHistoryScreen: undefined;
-};
+export type Role = "USER" | "PROVIDER" | null
+
+export type RoleState = {
+  selectedRole: Role
+}

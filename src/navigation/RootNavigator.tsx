@@ -4,17 +4,16 @@ import { useSelector } from 'react-redux';
 import RoleNavigator from './RoleNavigator';
 import UserNavigator from './UserNavigator';
 import ProviderNavigator from './ProviderNavigator';
+import { useAppSelctor } from '@/store/hooks';
 
 export default function RootNavigator() {
-  // const role = useSelector(state => state.role.selectedRole);
+  const role = useAppSelctor(state => state.role.selectedRole);
 
   return (
     <NavigationContainer>
-      {/* {!role && <RoleNavigator />}
+      {!role && <RoleNavigator />}
       {role === 'USER' && <UserNavigator />}
-      {role === 'PROVIDER' && <ProviderNavigator />} */}
-
-      <RoleNavigator />
+      {role === 'PROVIDER' && <ProviderNavigator />}
     </NavigationContainer>
   );
 }

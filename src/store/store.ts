@@ -6,5 +6,5 @@ export const store = configureStore({
     middleware: getDefaultMiddleware => (getDefaultMiddleware({
         serializableCheck: true,
         immutableCheck: true
-    })).concat(),
+    })),
 })

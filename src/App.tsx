@@ -13,9 +13,14 @@ import useTheme from './common/hooks/useTheme';
 
 const App = () => {
   const { Colors } = useTheme();
+
   return (
     <Provider store={store}>
-      <StatusBar backgroundColor={Colors.primary} barStyle={'dark-content'} />
+      <StatusBar
+        backgroundColor={Colors.primary}
+        barStyle="dark-content"
+        translucent={false}
+      />
       <RootNavigator />
     </Provider>
   );

@@ -47,7 +47,9 @@ const AppContainer: React.FC<AppContainerProps> = ({
 
   return (
     <SafeAreaView style={styles.containerWrapper}>
-      <AppHeader canGoBack={canGoBack} heading={screenHeadings} />
+      {screenHeadings && (
+        <AppHeader canGoBack={canGoBack} heading={screenHeadings} />
+      )}
       <View style={styles.container}>
         <View style={styles.childrenContainer}>{children}</View>
 

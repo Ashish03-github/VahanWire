@@ -7,16 +7,20 @@ const Stack = createNativeStackNavigator();
 
 export default function RoleNavigator() {
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
+    <Stack.Navigator
+      screenOptions={{
+        headerShown: false,
+      }}
+    >
       <Stack.Screen
         name="RoleSelectionScreen"
         component={RoleSelectionScreen}
       />
-      <Stack.Screen
+      {/* <Stack.Screen
         name="ServiceDetailsScreen"
         component={ServiceDetailsScreen}
       />
-      <Stack.Screen name="RequestsScreen" component={RequestsScreen} />
+      <Stack.Screen name="RequestsScreen" component={RequestsScreen} /> */}
     </Stack.Navigator>
   );
 }

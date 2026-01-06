@@ -5,6 +5,8 @@ import { ThemeColors } from '@/theme/theme.colors';
 import { normalizeFonts, scale, scaleVertical } from '@/theme/theme.scale';
 import { AppIcon } from '@/common/components';
 import { useNavigation } from '@react-navigation/native';
+import { useAppDispatch } from '@/store/hooks';
+import { setRole } from '../store/role.slice';
 
 type RoleType = 'User' | 'Provider' | 'type';
 
@@ -26,13 +28,12 @@ const RoleCard: React.FC<RoleCardProps> = ({
   const navigation = useNavigation<any>();
   const { Colors } = useTheme();
   const styles = useMemo(() => stylesFn(Colors), [Colors]);
+  const dispatch = useAppDispatch();
 
   const isTypeRole = role === 'type';
 
   const navigateTo = () => {
-    role === 'User'
-      ? navigation.navigate('ServiceDetailsScreen')
-      : navigation.navigate('RequestsScreen');
+    role === 'User' ? dispatch(setRole('USER')) : dispatch(setRole('PROVIDER'));
   };
 
   return (

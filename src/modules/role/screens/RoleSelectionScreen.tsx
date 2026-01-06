@@ -9,7 +9,8 @@ import { Roles } from '../constants/role.dummy.data';
 
 const RoleSelectionScreen = () => {
   const { Colors } = useTheme();
-  const styles = React.useMemo(() => stylesFn(Colors), []);
+  const styles = React.useMemo(() => stylesFn(Colors), [Colors]);
+
   return (
     <Container screenHeadings={null}>
       <View style={styles.container}>
