@@ -1,17 +1,24 @@
-import { View, Text } from 'react-native';
-import React from 'react';
-import { Container, InputField } from '@/common/components';
+import React, { useState } from 'react';
+import { Container } from '@/common/components';
+import ServiceForm from '../components/ServiceForm';
+import SearchingModal from '../components/SearchingModal';
 
 const ServiceDetailsScreen = () => {
+  const [isModalVisible, setIsModalVisible] = useState(false);
+
+  const toggleModal = () => {
+    setIsModalVisible(prev => !prev);
+  };
+
   return (
     <Container
-      canGoBack={true}
-      screenHeadings={'Service'}
-      buttonLabel={'Find Services'}
+      canGoBack
+      screenHeadings="Services"
+      buttonLabel="Find Services"
+      onPress={toggleModal}
     >
-      <InputField label="Name" placeholder="Enter name" />
-      <InputField label="From" placeholder="Enter from" />
-      <InputField label="To" placeholder="Enter to" />
+      <ServiceForm />
+      <SearchingModal visible={isModalVisible} onClose={toggleModal} />
     </Container>
   );
 };

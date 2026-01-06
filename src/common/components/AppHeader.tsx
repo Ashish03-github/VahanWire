@@ -21,7 +21,7 @@ const AppHeader: React.FC<AppHeaderProps> = ({ heading, canGoBack }) => {
       {canGoBack && (
         <View style={styles.backIconContainer}>
           <AppIcon
-            size={16}
+            size={14}
             onPress={goBack}
             name="chevron-left"
             color={Colors.white}
@@ -57,7 +57,7 @@ const stylesFn = (Colors: ThemeColors) =>
 
     heading: {
       color: Colors.white,
-      fontSize: normalizeFonts(22),
+      fontSize: normalizeFonts(20),
       fontWeight: '500',
     },
   });
