@@ -55,18 +55,18 @@ const stylesFn = (Colors: ThemeColors) =>
       marginBottom: scale(16),
     },
     inputLabel: {
-      fontSize: normalizeFonts(14),
-      marginBottom: scale(3),
+      marginBottom: scale(10),
       color: Colors.primary,
+      fontWeight: '500',
     },
     inputStyle: {
       width: '100%',
-      minHeight: scaleVertical(44),
+      minHeight: scaleVertical(48),
       borderRadius: scale(8),
-      borderWidth: 1,
       fontSize: normalizeFonts(14),
       borderColor: Colors.lightGrey,
-      paddingHorizontal: scale(10),
+      paddingHorizontal: scale(16),
+      backgroundColor: Colors.white,
     },
     buttonContainer: {
       flex: 0.1,

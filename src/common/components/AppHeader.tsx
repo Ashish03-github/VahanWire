@@ -11,15 +11,27 @@ const AppHeader: React.FC<AppHeaderProps> = ({ heading, canGoBack }) => {
   const { Colors } = useTheme();
   const navigation = useNavigation();
   const styles = React.useMemo(() => stylesFn(Colors), [Colors]);
+
   const goBack = () => {
     navigation.goBack();
   };
+
   return (
     <View style={styles.headerContainer}>
-      {canGoBack ? (
-        <AppIcon onPress={goBack} name="arrow-left" size={20} />
-      ) : null}
-      <Text style={styles.heading}>{heading}</Text>
+      {canGoBack && (
+        <View style={styles.backIconContainer}>
+          <AppIcon
+            size={16}
+            onPress={goBack}
+            name="chevron-left"
+            color={Colors.white}
+          />
+        </View>
+      )}
+
+      <Text style={styles.heading} numberOfLines={1}>
+        {heading}
+      </Text>
     </View>
   );
 };
@@ -28,16 +40,26 @@ const stylesFn = (Colors: ThemeColors) =>
   StyleSheet.create({
     headerContainer: {
       width: '100%',
-      flexDirection: 'row',
-      marginTop: scaleVertical(20),
-      paddingVertical: scaleVertical(10),
-      // height: scaleVertical(0),
+      height: scaleVertical(62),
+      backgroundColor: Colors.primary,
+      borderBottomLeftRadius: scale(28),
+      borderBottomRightRadius: scale(28),
+      justifyContent: 'center',
       alignItems: 'center',
     },
+
+    backIconContainer: {
+      position: 'absolute',
+      left: scale(16),
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+
     heading: {
+      color: Colors.white,
       fontSize: normalizeFonts(22),
-      color: Colors.black,
-      marginLeft: scale(16),
+      fontWeight: '500',
     },
   });
+
 export default AppHeader;

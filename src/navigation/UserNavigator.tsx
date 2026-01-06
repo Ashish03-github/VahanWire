@@ -5,8 +5,11 @@ const Stack = createNativeStackNavigator();
 
 export default function UserNavigator() {
   return (
-    <Stack.Navigator>
-      <Stack.Screen name="ServiceDetails" component={ServiceDetailsScreen} />
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen
+        name="ServiceDetailsScreen"
+        component={ServiceDetailsScreen}
+      />
     </Stack.Navigator>
   );
 }

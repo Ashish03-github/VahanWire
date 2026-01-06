@@ -27,15 +27,16 @@ const styleFn = (Colors: ThemeColors) =>
   StyleSheet.create({
     buttonContainer: {
       width: '100%',
-      minHeight: scale(44),
-      borderRadius: scale(100),
-      backgroundColor: Colors.primary,
+      minHeight: scale(48),
+      borderRadius: scale(10),
+      backgroundColor: Colors.buttonColor,
       justifyContent: 'center',
       alignItems: 'center',
     },
     buttonTitle: {
       fontSize: normalizeFonts(14),
       color: Colors.white,
+      fontWeight: '600',
     },
   });
 

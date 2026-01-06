@@ -5,8 +5,8 @@ const Stack = createNativeStackNavigator();
 
 export default function ProviderNavigator() {
   return (
-    <Stack.Navigator>
-      <Stack.Screen name="Requests" component={RequestsScreen} />
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="RequestsScreen" component={RequestsScreen} />
     </Stack.Navigator>
   );
 }

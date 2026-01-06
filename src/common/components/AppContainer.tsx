@@ -1,10 +1,11 @@
-import { View, StyleSheet, ViewProps } from 'react-native';
+import { View, StyleSheet, ViewProps, StatusBar } from 'react-native';
 import React from 'react';
 import { ThemeColors } from '../../theme/theme.colors';
 import useTheme from '../hooks/useTheme';
 import { scale } from '../../theme/theme.scale';
 import AppButton from './AppButton';
 import AppHeader from './AppHeader';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface AppContainerProps extends ViewProps {
   children: React.ReactNode;
@@ -18,21 +19,19 @@ interface AppContainerProps extends ViewProps {
 
 const AppContainer: React.FC<AppContainerProps> = ({
   children,
-  buttonLabel = 'continue',
+  buttonLabel = '',
   screenHeadings,
   onPress,
-  canGoBack = true,
+  canGoBack = false,
 }) => {
   const { Colors } = useTheme();
   const styles = React.useMemo(() => stylesFn(Colors), [Colors]);
 
   return (
-    <View style={styles.container}>
-      <View style={{ flex: 1 }}>
-        <View style={styles.childrenContainer}>
-          <AppHeader canGoBack={canGoBack} heading={screenHeadings} />
-          {children}
-        </View>
+    <SafeAreaView style={styles.containerWrapper}>
+      <AppHeader canGoBack={canGoBack} heading={screenHeadings} />
+      <View style={styles.container}>
+        <View style={styles.childrenContainer}>{children}</View>
 
         {buttonLabel ? (
           <View style={styles.buttonContainer}>
@@ -43,20 +42,23 @@ const AppContainer: React.FC<AppContainerProps> = ({
           </View>
         ) : null}
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 
 const stylesFn = (Colors: ThemeColors) =>
   StyleSheet.create({
+    containerWrapper: {
+      flex: 1,
+      backgroundColor: Colors.background,
+    },
     container: {
       flex: 1,
-      paddingTop: scale(24),
       padding: scale(16),
-      backgroundColor: Colors.white,
     },
     childrenContainer: {
       flex: 1,
+      // padding: scale(16),
     },
     buttonContainer: {
       flex: 0.06,
