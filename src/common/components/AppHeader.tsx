@@ -13,7 +13,7 @@ const AppHeader: React.FC<AppHeaderProps> = ({ heading, canGoBack }) => {
   const styles = React.useMemo(() => stylesFn(Colors), [Colors]);
 
   const goBack = () => {
-    navigation.goBack();
+    // navigation.goBack();
   };
 
   return (

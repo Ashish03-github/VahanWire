@@ -10,6 +10,7 @@ import { clearRole } from '@/modules/role/store/role.slice';
 const RequestsScreen = () => {
   const navigation = useNavigation();
   const dispatch = useAppDispatch();
+
   useFocusEffect(
     useCallback(() => {
       const onHardwareBackPress = () => {
@@ -23,6 +24,7 @@ const RequestsScreen = () => {
       return () => subscription.remove();
     }, [navigation]),
   );
+
   return (
     <Container
       canGoBack
@@ -30,7 +32,6 @@ const RequestsScreen = () => {
       bottomSheetLabel="Offer Price"
       bottomSheetContent={<RequestSheet />}
       bottomSheetHeight={500}
-      buttonLabel={'Open Sheet'}
     />
   );
 };

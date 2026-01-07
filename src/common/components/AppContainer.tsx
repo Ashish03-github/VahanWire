@@ -61,7 +61,7 @@ const AppContainer: React.FC<AppContainerProps> = ({
       </View>
 
       <AppBottomSheet
-        visible={bottomSheetLabel ? true : false}
+        visible={bottomSheetContent ? true : false}
         label={bottomSheetLabel}
         height={bottomSheetHeight}
       >

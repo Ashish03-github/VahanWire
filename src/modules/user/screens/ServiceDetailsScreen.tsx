@@ -1,44 +1,131 @@
 import React, { useCallback, useState } from 'react';
+import { BackHandler } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
+
 import { Container } from '@/common/components';
 import ServiceForm from '../components/ServiceForm';
 import SearchingModal from '../components/SearchingModal';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useAppDispatch } from '@/store/hooks';
 import { clearRole } from '@/modules/role/store/role.slice';
-import { BackHandler } from 'react-native';
+import { scaleVertical } from '@/theme/theme.scale';
+import ServiceItem from '../components/ServiceItem';
+import RequestsList from '../components/RequestsList';
+import { DUMMY_REQUESTS } from '../constants/user.dummy.data';
+import { ServiceItemData } from '../types/user.types';
+
+type FormValues = {
+  name: string;
+  from: string;
+  to: string;
+};
 
 const ServiceDetailsScreen = () => {
-  const navigation = useNavigation();
   const dispatch = useAppDispatch();
   const [isModalVisible, setIsModalVisible] = useState(false);
-  const toggleModal = () => {
-    setIsModalVisible(prev => !prev);
+  const [isAccepted, setIsAccepted] = useState(false);
+  const [formValues, setFormValues] = useState<FormValues>({
+    name: '',
+    from: '',
+    to: '',
+  });
+
+  const [errors, setErrors] = useState<Partial<FormValues>>({});
+
+  const onChange = (key: keyof FormValues, value: string) => {
+    switch (key) {
+      case 'name':
+        setFormValues(prev => ({ ...prev, name: value }));
+        setErrors(prev => ({ ...prev, name: undefined }));
+        break;
+
+      case 'from':
+        setFormValues(prev => ({ ...prev, from: value }));
+        setErrors(prev => ({ ...prev, from: undefined }));
+        break;
+
+      case 'to':
+        setFormValues(prev => ({ ...prev, to: value }));
+        setErrors(prev => ({ ...prev, to: undefined }));
+        break;
+
+      default:
+        break;
+    }
+  };
+
+  const validateForm = () => {
+    const newErrors: Partial<FormValues> = {};
+
+    if (!formValues.name.trim()) {
+      newErrors.name = 'Name is required';
+    }
+
+    if (!formValues.from.trim()) {
+      newErrors.from = 'From location is required';
+    }
+
+    if (!formValues.to.trim()) {
+      newErrors.to = 'To location is required';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const onFindServices = () => {
+    console.log('find');
+    if (!validateForm()) return;
+    setIsModalVisible(true);
   };
 
   useFocusEffect(
     useCallback(() => {
-      const onHardwareBackPress = () => {
-        setIsModalVisible(false);
+      const onBackPress = () => {
         dispatch(clearRole());
+        // if (isModalVisible) {
+        //   setIsModalVisible(false);
+        //   return true;
+        // }
         return true;
       };
+
       const subscription = BackHandler.addEventListener(
         'hardwareBackPress',
-        onHardwareBackPress,
+        onBackPress,
       );
+
       return () => subscription.remove();
-    }, [navigation]),
+    }, [isModalVisible, dispatch]),
   );
+
+  const onAcceptOffer = (item: ServiceItemData) => {
+    setIsAccepted(true);
+  };
 
   return (
     <Container
       canGoBack
       screenHeadings="Services"
       buttonLabel="Find Services"
-      onPress={toggleModal}
+      bottomSheetContent={
+        <RequestsList
+          isAccepted={isAccepted}
+          requests={DUMMY_REQUESTS}
+          onAccept={onAcceptOffer}
+        />
+      }
+      bottomSheetHeight={scaleVertical(550)}
+      onPress={onFindServices}
     >
-      <ServiceForm />
-      <SearchingModal visible={isModalVisible} onClose={toggleModal} />
+      <ServiceForm values={formValues} errors={errors} onChange={onChange} />
+
+      <SearchingModal
+        visible={isModalVisible}
+        onClose={() => {
+          dispatch(clearRole());
+          setIsModalVisible(false);
+        }}
+      />
     </Container>
   );
 };
