@@ -1,8 +1,9 @@
 import colors from '@/theme/theme.colors';
-import { normalizeFonts, scale } from '@/theme/theme.scale';
-import React, { useEffect, useRef } from 'react';
-import { View, StyleSheet, Text } from 'react-native';
+import { normalizeFonts, scale, scaleVertical } from '@/theme/theme.scale';
+import React, { useRef, useCallback, useState } from 'react';
+import { View, StyleSheet, Text, Dimensions } from 'react-native';
 import RBSheet from 'react-native-raw-bottom-sheet';
+import { useFocusEffect } from '@react-navigation/native';
 
 type AppBottomSheetProps = {
   label?: string;
@@ -13,6 +14,8 @@ type AppBottomSheetProps = {
   backdropColor?: string;
 };
 
+const DEFAULT_HEIGHT = 540;
+
 const AppBottomSheet = ({
   label,
   visible,
@@ -22,8 +25,22 @@ const AppBottomSheet = ({
   backdropColor = 'rgba(0,0,0,0.5)',
 }: AppBottomSheetProps) => {
   const sheetRef = useRef<RBSheet>(null);
+  const [sheetHeight, setSheetHeight] = useState(DEFAULT_HEIGHT);
 
-  useEffect(() => {
+  const calculateHeight = useCallback(() => {
+    const screenHeight = Dimensions.get('window').height;
+    const finalHeight = height && height > 0 ? height : DEFAULT_HEIGHT;
+    const calculated = Math.min(scaleVertical(finalHeight), screenHeight * 0.9);
+    setSheetHeight(calculated);
+  }, [height, sheetHeight]);
+
+  useFocusEffect(
+    useCallback(() => {
+      calculateHeight();
+    }, [calculateHeight]),
+  );
+
+  React.useEffect(() => {
     if (visible) {
       sheetRef.current?.open();
     } else {
@@ -34,14 +51,13 @@ const AppBottomSheet = ({
   return (
     <RBSheet
       ref={sheetRef}
-      height={height}
+      height={sheetHeight}
       openDuration={250}
       closeDuration={200}
       closeOnPressBack
       closeOnPressMask
-      useNativeDriver
+      draggable
       onClose={onClose}
-      draggable={true}
       customStyles={{
         wrapper: {
           backgroundColor: backdropColor,
@@ -51,7 +67,7 @@ const AppBottomSheet = ({
       }}
     >
       <View style={styles.content}>
-        <Text style={styles.bottomSheeLabel}>{label}</Text>
+        {label && <Text style={styles.bottomSheetLabel}>{label}</Text>}
         {children}
       </View>
     </RBSheet>
@@ -77,7 +93,7 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
   },
-  bottomSheeLabel: {
+  bottomSheetLabel: {
     fontSize: normalizeFonts(16),
     fontWeight: '500',
     alignSelf: 'center',

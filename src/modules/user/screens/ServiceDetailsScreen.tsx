@@ -12,6 +12,7 @@ import ServiceItem from '../components/ServiceItem';
 import RequestsList from '../components/RequestsList';
 import { DUMMY_REQUESTS } from '../constants/user.dummy.data';
 import { ServiceItemData } from '../types/user.types';
+import SuccessComponent from '../components/SuccessComponent';
 
 type FormValues = {
   name: string;
@@ -102,19 +103,27 @@ const ServiceDetailsScreen = () => {
     setIsAccepted(true);
   };
 
+  const getBottomSheetHelper = () => {
+    return isAccepted
+      ? {
+          height: scaleVertical(280),
+          content: <SuccessComponent />,
+        }
+      : {
+          height: scaleVertical(560),
+          content: (
+            <RequestsList requests={DUMMY_REQUESTS} onAccept={onAcceptOffer} />
+          ),
+        };
+  };
+
   return (
     <Container
       canGoBack
       screenHeadings="Services"
       buttonLabel="Find Services"
-      bottomSheetContent={
-        <RequestsList
-          isAccepted={isAccepted}
-          requests={DUMMY_REQUESTS}
-          onAccept={onAcceptOffer}
-        />
-      }
-      bottomSheetHeight={scaleVertical(550)}
+      bottomSheetContent={getBottomSheetHelper().content}
+      bottomSheetHeight={getBottomSheetHelper().height}
       onPress={onFindServices}
     >
       <ServiceForm values={formValues} errors={errors} onChange={onChange} />
