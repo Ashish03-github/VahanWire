@@ -6,6 +6,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useAppDispatch } from '@/store/hooks';
 import { clearRole } from '@/modules/role/store/role.slice';
 import ProviderRequestsList from '../components/ProviderRequestsList';
+import { dummyRequests } from '../constants/provider.dummy.data';
 
 const RequestsScreen = () => {
   const navigation = useNavigation();
@@ -33,7 +34,9 @@ const RequestsScreen = () => {
     return {
       label: 'Offer Price',
       height: scaleVertical(500),
-      content: <ProviderRequestsList />,
+      content: (
+        <ProviderRequestsList requests={dummyRequests} handleOffer={onClose} />
+      ),
       onClose: onClose,
     };
   };

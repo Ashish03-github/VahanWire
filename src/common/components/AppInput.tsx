@@ -11,16 +11,19 @@ import React from 'react';
 import { normalizeFonts, scale, scaleVertical } from '@/theme/theme.scale';
 import { ThemeColors } from '@/theme/theme.colors';
 import useTheme from '../hooks/useTheme';
+import AppIcon from './AppIcon';
 
 interface AppInputProps extends TextInputProps {
   label: string;
   error?: string;
+  leftIcon?: string;
   inputWrapperStyle?: StyleProp<ViewStyle>;
 }
 const AppInput: React.FC<AppInputProps> = ({
   label,
   value,
   error,
+  leftIcon,
   placeholder,
   inputWrapperStyle,
   onChangeText,
@@ -31,15 +34,27 @@ const AppInput: React.FC<AppInputProps> = ({
   return (
     <View style={[styles.inputWrapper, inputWrapperStyle]}>
       <Text style={styles.inputLabel}>{label}</Text>
-      <TextInput
-        value={value}
-        style={styles.inputStyle}
-        onChangeText={onChangeText}
-        placeholder={placeholder}
-        placeholderTextColor={Colors.grey}
-        {...props}
-      />
-
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          backgroundColor: 'white',
+          borderRadius: scale(8),
+          paddingLeft: scale(16),
+        }}
+      >
+        <View>
+          <AppIcon name={leftIcon} size={16} />
+        </View>
+        <TextInput
+          value={value}
+          style={styles.inputStyle}
+          onChangeText={onChangeText}
+          placeholder={placeholder}
+          placeholderTextColor={Colors.grey}
+          {...props}
+        />
+      </View>
       {error ? <Text style={styles.errorText}>{error}</Text> : null}
     </View>
   );

@@ -12,7 +12,7 @@ type RequestItemProps = {
     location: string;
     to: string;
   };
-  onOffer: (id: string, amount: string) => void;
+  onOffer: () => void;
 };
 
 const ProviderRequestItem = ({ item, onOffer }: RequestItemProps) => {
@@ -29,13 +29,19 @@ const ProviderRequestItem = ({ item, onOffer }: RequestItemProps) => {
 
       <InputField
         label="Enter Amount"
+        leftIcon="indian-rupee-sign"
         placeholder="Enter offer price"
+        keyboardType="number-pad"
         value={amount}
         onChangeText={setAmount}
         inputWrapperStyle={{ marginTop: scale(16) }}
       />
 
-      <Button title="Offer Price" onPress={() => onOffer(item.id, amount)} />
+      <Button
+        title="Offer Price"
+        style={{ marginTop: scale(16) }}
+        onPress={() => onOffer()}
+      />
     </View>
   );
 };
