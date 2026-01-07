@@ -5,7 +5,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { Container } from '@/common/components';
 import ServiceForm from '../components/ServiceForm';
 import SearchingModal from '../components/SearchingModal';
-import { useAppDispatch } from '@/store/hooks';
+import { useAppDispatch, useAppSelctor } from '@/store/hooks';
 import { clearRole } from '@/modules/role/store/role.slice';
 import { scaleVertical } from '@/theme/theme.scale';
 import ServiceItem from '../components/ServiceItem';
@@ -13,6 +13,7 @@ import RequestsList from '../components/RequestsList';
 import { DUMMY_REQUESTS } from '../constants/user.dummy.data';
 import { ServiceItemData } from '../types/user.types';
 import SuccessComponent from '../components/SuccessComponent';
+import { onServiceRequest } from '../store/user.slice';
 
 type FormValues = {
   name: string;
@@ -22,6 +23,7 @@ type FormValues = {
 
 const ServiceDetailsScreen = () => {
   const dispatch = useAppDispatch();
+  const isServiceRequested = useAppSelctor(state => state.user.isRequested);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [isAccepted, setIsAccepted] = useState(false);
   const [formValues, setFormValues] = useState<FormValues>({
@@ -75,17 +77,13 @@ const ServiceDetailsScreen = () => {
 
   const onFindServices = () => {
     if (!validateForm()) return;
-    setIsModalVisible(true);
+    dispatch(onServiceRequest(true));
   };
 
   useFocusEffect(
     useCallback(() => {
       const onBackPress = () => {
         dispatch(clearRole());
-        // if (isModalVisible) {
-        //   setIsModalVisible(false);
-        //   return true;
-        // }
         return true;
       };
 
@@ -103,34 +101,40 @@ const ServiceDetailsScreen = () => {
   };
 
   const getBottomSheetHelper = () => {
-    return isAccepted
-      ? {
-          height: scaleVertical(280),
-          content: <SuccessComponent />,
-          onClose: () => {
-            dispatch(clearRole());
-          },
-        }
-      : {
-          height: scaleVertical(530),
-          content: (
-            <RequestsList requests={DUMMY_REQUESTS} onAccept={onAcceptOffer} />
-          ),
-          onClose: () => {
-            dispatch(clearRole());
-          },
-        };
+    if (!isServiceRequested && !isAccepted) {
+      return null;
+    }
+
+    if (isAccepted) {
+      return {
+        height: scaleVertical(280),
+        content: <SuccessComponent />,
+        onClose: () => {
+          dispatch(clearRole());
+        },
+      };
+    }
+
+    return {
+      height: scaleVertical(530),
+      content: (
+        <RequestsList requests={DUMMY_REQUESTS} onAccept={onAcceptOffer} />
+      ),
+      onClose: () => {
+        dispatch(clearRole());
+      },
+    };
   };
+  const bottomSheet = getBottomSheetHelper();
 
   return (
     <Container
-      canGoBack
       screenHeadings="Services"
       buttonLabel="Find Services"
-      bottomSheetContent={getBottomSheetHelper().content}
-      bottomSheetHeight={getBottomSheetHelper().height}
-      onBottomSheetClose={getBottomSheetHelper().onClose}
       onPress={onFindServices}
+      bottomSheetContent={bottomSheet?.content}
+      bottomSheetHeight={bottomSheet?.height}
+      onBottomSheetClose={bottomSheet?.onClose}
     >
       <ServiceForm values={formValues} errors={errors} onChange={onChange} />
 
