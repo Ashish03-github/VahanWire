@@ -40,11 +40,7 @@ const AppContainer: React.FC<AppContainerProps> = ({
   const styles = React.useMemo(() => stylesFn(Colors), [Colors]);
 
   const handleButtonPress = () => {
-    if (bottomSheetContent) {
-      bottomSheetRef.current?.open();
-    } else {
-      onPress?.();
-    }
+    onPress?.();
   };
 
   return (

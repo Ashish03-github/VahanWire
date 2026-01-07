@@ -11,13 +11,13 @@ export const DUMMY_REQUESTS = [
     {
         id: '2',
         iconColor: colors.dark.option2,
-        providerName: 'Rohit Sharma',
+        providerName: 'Rahlu Saini',
         price: 385,
     },
     {
         id: '3',
         iconColor: colors.dark.option3,
-        providerName: 'Neha Verma',
+        providerName: 'Tapan Kumar',
         price: 685,
     },
 ];

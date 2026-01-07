@@ -74,7 +74,6 @@ const ServiceDetailsScreen = () => {
   };
 
   const onFindServices = () => {
-    console.log('find');
     if (!validateForm()) return;
     setIsModalVisible(true);
   };
@@ -113,7 +112,7 @@ const ServiceDetailsScreen = () => {
           },
         }
       : {
-          height: scaleVertical(560),
+          height: scaleVertical(530),
           content: (
             <RequestsList requests={DUMMY_REQUESTS} onAccept={onAcceptOffer} />
           ),

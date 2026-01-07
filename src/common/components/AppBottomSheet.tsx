@@ -28,11 +28,9 @@ const AppBottomSheet = ({
   const [sheetHeight, setSheetHeight] = useState(DEFAULT_HEIGHT);
 
   const calculateHeight = useCallback(() => {
-    const screenHeight = Dimensions.get('window').height;
-    const finalHeight = height && height > 0 ? height : DEFAULT_HEIGHT;
-    const calculated = Math.min(scaleVertical(finalHeight), screenHeight * 0.9);
-    setSheetHeight(calculated);
-  }, [height, sheetHeight]);
+    const finalHeight = height && height > 0 ? height : scale(560);
+    setSheetHeight(finalHeight);
+  }, [height]);
 
   useFocusEffect(
     useCallback(() => {

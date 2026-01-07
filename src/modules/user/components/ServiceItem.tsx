@@ -48,7 +48,7 @@ const stylesFn = (Colors: ThemeColors) =>
     providerIconContainer: {
       flex: 0.2,
       justifyContent: 'center',
-      alignItems: 'flex-start',
+      alignItems: 'center',
       //   backgroundColor: 'red',
     },
     providerIcon: {
@@ -63,6 +63,7 @@ const stylesFn = (Colors: ThemeColors) =>
     providerDetailsContainer: {
       flex: 0.5,
       justifyContent: 'center',
+      paddingLeft: scale(10),
     },
     providerName: {
       fontSize: normalizeFonts(22),
@@ -73,10 +74,9 @@ const stylesFn = (Colors: ThemeColors) =>
       flexDirection: 'row',
       justifyContent: 'center',
       alignItems: 'center',
-      //   backgroundColor: 'red',
     },
     price: {
-      fontSize: normalizeFonts(24),
+      fontSize: normalizeFonts(32),
       fontWeight: '600',
       marginLeft: scale(5),
     },

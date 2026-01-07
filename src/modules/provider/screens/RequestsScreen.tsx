@@ -1,11 +1,11 @@
-import { View, Text, BackHandler } from 'react-native';
+import { BackHandler } from 'react-native';
 import React, { useCallback } from 'react';
-import { BottomSheet, Container } from '@/common/components';
-import RequestSheet from '../components/RequestSheet';
+import { Container } from '@/common/components';
 import { scaleVertical } from '@/theme/theme.scale';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useAppDispatch } from '@/store/hooks';
 import { clearRole } from '@/modules/role/store/role.slice';
+import ProviderRequestsList from '../components/ProviderRequestsList';
 
 const RequestsScreen = () => {
   const navigation = useNavigation();
@@ -33,7 +33,7 @@ const RequestsScreen = () => {
     return {
       label: 'Offer Price',
       height: scaleVertical(500),
-      content: <RequestSheet />,
+      content: <ProviderRequestsList />,
       onClose: onClose,
     };
   };
