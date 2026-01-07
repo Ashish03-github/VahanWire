@@ -1,5 +1,5 @@
 import React from 'react';
-import { View } from 'react-native';
+import { View, Alert } from 'react-native';
 import { scale } from '@/theme/theme.scale';
 import RoleCard from '@/modules/role/components/RoleCard';
 import { Button, InputField } from '@/common/components';
@@ -12,11 +12,27 @@ type RequestItemProps = {
     location: string;
     to: string;
   };
-  onOffer: () => void;
+  onOffer: (amount: number) => void;
 };
 
 const ProviderRequestItem = ({ item, onOffer }: RequestItemProps) => {
   const [amount, setAmount] = React.useState('');
+  const [error, setError] = React.useState('');
+
+  const handleOfferPress = () => {
+    const trimmedAmount = amount.trim();
+    if (!trimmedAmount) {
+      setError('Amount is required');
+      return;
+    }
+    const numericAmount = Number(trimmedAmount);
+    if (isNaN(numericAmount) || numericAmount <= 0) {
+      setError('Please enter a valid amount');
+      return;
+    }
+    setError('');
+    onOffer(numericAmount);
+  };
 
   return (
     <View style={{ marginBottom: scale(24) }}>
@@ -33,14 +49,18 @@ const ProviderRequestItem = ({ item, onOffer }: RequestItemProps) => {
         placeholder="Enter offer price"
         keyboardType="number-pad"
         value={amount}
-        onChangeText={setAmount}
+        onChangeText={text => {
+          setAmount(text);
+          if (error) setError('');
+        }}
+        error={error}
         inputWrapperStyle={{ marginTop: scale(16) }}
       />
 
       <Button
         title="Offer Price"
         style={{ marginTop: scale(16) }}
-        onPress={() => onOffer()}
+        onPress={handleOfferPress}
       />
     </View>
   );

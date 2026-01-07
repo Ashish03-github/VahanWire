@@ -4,6 +4,7 @@ import { store } from './store/store';
 import { StatusBar } from 'react-native';
 import RootNavigator from './navigation/RootNavigator';
 import useTheme from './common/hooks/useTheme';
+import StatusBarWrapper from './modules/provider/components/StatusBarWrapper';
 
 // export type RootStackParamList = {
 //   Products: { product: Product };
@@ -16,11 +17,7 @@ const App = () => {
 
   return (
     <Provider store={store}>
-      <StatusBar
-        backgroundColor={Colors.primary}
-        barStyle="dark-content"
-        translucent={false}
-      />
+      <StatusBarWrapper backgroundColor={Colors.primary} />
       <RootNavigator />
     </Provider>
   );

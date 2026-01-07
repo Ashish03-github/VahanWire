@@ -24,6 +24,14 @@ type FormValues = {
 const ServiceDetailsScreen = () => {
   const dispatch = useAppDispatch();
   const isServiceRequested = useAppSelctor(state => state.user.isRequested);
+  const isOffered = useAppSelctor(state => state.provider.isOffered);
+
+  console.log(
+    'isoffered',
+    isOffered,
+    'is service requested',
+    isServiceRequested,
+  );
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [isAccepted, setIsAccepted] = useState(false);
   const [formValues, setFormValues] = useState<FormValues>({
@@ -78,6 +86,7 @@ const ServiceDetailsScreen = () => {
   const onFindServices = () => {
     if (!validateForm()) return;
     dispatch(onServiceRequest(true));
+    setIsModalVisible(true);
   };
 
   useFocusEffect(
@@ -101,10 +110,6 @@ const ServiceDetailsScreen = () => {
   };
 
   const getBottomSheetHelper = () => {
-    if (!isServiceRequested && !isAccepted) {
-      return null;
-    }
-
     if (isAccepted) {
       return {
         height: scaleVertical(280),
@@ -114,17 +119,20 @@ const ServiceDetailsScreen = () => {
         },
       };
     }
-
-    return {
-      height: scaleVertical(530),
-      content: (
-        <RequestsList requests={DUMMY_REQUESTS} onAccept={onAcceptOffer} />
-      ),
-      onClose: () => {
-        dispatch(clearRole());
-      },
-    };
+    if (isServiceRequested && isOffered) {
+      return {
+        height: scaleVertical(530),
+        content: (
+          <RequestsList requests={DUMMY_REQUESTS} onAccept={onAcceptOffer} />
+        ),
+        onClose: () => {
+          dispatch(clearRole());
+        },
+      };
+    }
+    return null;
   };
+
   const bottomSheet = getBottomSheetHelper();
 
   return (

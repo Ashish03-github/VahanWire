@@ -7,6 +7,8 @@ import { useAppDispatch } from '@/store/hooks';
 import { clearRole } from '@/modules/role/store/role.slice';
 import ProviderRequestsList from '../components/ProviderRequestsList';
 import { dummyRequests } from '../constants/provider.dummy.data';
+import { onServiceRequest } from '@/modules/user/store/user.slice';
+import { onOffer } from '../store/provider.slice';
 
 const RequestsScreen = () => {
   const navigation = useNavigation();
@@ -30,12 +32,20 @@ const RequestsScreen = () => {
     dispatch(clearRole());
   };
 
+  const handleOffer = () => {
+    dispatch(onOffer(true));
+    dispatch(clearRole());
+  };
+
   const getBottomSheetHelper = () => {
     return {
       label: 'Offer Price',
       height: scaleVertical(500),
       content: (
-        <ProviderRequestsList requests={dummyRequests} handleOffer={onClose} />
+        <ProviderRequestsList
+          requests={dummyRequests}
+          handleOffer={handleOffer}
+        />
       ),
       onClose: onClose,
     };

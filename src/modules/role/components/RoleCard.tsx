@@ -40,7 +40,7 @@ const RoleCard: React.FC<RoleCardProps> = ({
     <Pressable onPress={navigateTo} style={styles.container}>
       <View style={styles.roleIconWrapper}>
         <View style={styles.roleIcon}>
-          <AppIcon name={iconName} color={Colors.grey} />
+          {/* <AppIcon name={iconName} color={Colors.grey} /> */}
         </View>
       </View>
 
