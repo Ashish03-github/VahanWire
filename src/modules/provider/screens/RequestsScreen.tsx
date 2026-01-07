@@ -25,13 +25,28 @@ const RequestsScreen = () => {
     }, [navigation]),
   );
 
+  const onClose = () => {
+    dispatch(clearRole());
+  };
+
+  const getBottomSheetHelper = () => {
+    return {
+      label: 'Offer Price',
+      height: scaleVertical(500),
+      content: <RequestSheet />,
+      onClose: onClose,
+    };
+  };
+
   return (
     <Container
       canGoBack
       screenHeadings={'Requests'}
-      bottomSheetLabel="Offer Price"
-      bottomSheetContent={<RequestSheet />}
-      bottomSheetHeight={500}
+      bottomSheetLabel={getBottomSheetHelper().label}
+      bottomSheetContent={getBottomSheetHelper().content}
+      onBottomSheetClose={getBottomSheetHelper().onClose}
+      bottomSheetHeight={getBottomSheetHelper().height}
+      onPress={onClose}
     />
   );
 };

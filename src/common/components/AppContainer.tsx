@@ -19,6 +19,7 @@ interface AppContainerProps extends ViewProps {
 
   bottomSheetLabel?: string;
   bottomSheetContent?: React.ReactNode;
+  onBottomSheetClose?: () => void;
   bottomSheetHeight?: number;
 }
 
@@ -31,6 +32,7 @@ const AppContainer: React.FC<AppContainerProps> = ({
 
   bottomSheetContent,
   bottomSheetLabel,
+  onBottomSheetClose,
   bottomSheetHeight,
 }) => {
   const bottomSheetRef = React.useRef<AppBottomSheet>(null);
@@ -64,6 +66,7 @@ const AppContainer: React.FC<AppContainerProps> = ({
         visible={bottomSheetContent ? true : false}
         label={bottomSheetLabel}
         height={bottomSheetHeight}
+        onClose={onBottomSheetClose}
       >
         {bottomSheetContent}
       </AppBottomSheet>

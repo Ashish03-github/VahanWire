@@ -108,12 +108,18 @@ const ServiceDetailsScreen = () => {
       ? {
           height: scaleVertical(280),
           content: <SuccessComponent />,
+          onClose: () => {
+            dispatch(clearRole());
+          },
         }
       : {
           height: scaleVertical(560),
           content: (
             <RequestsList requests={DUMMY_REQUESTS} onAccept={onAcceptOffer} />
           ),
+          onClose: () => {
+            dispatch(clearRole());
+          },
         };
   };
 
@@ -124,6 +130,7 @@ const ServiceDetailsScreen = () => {
       buttonLabel="Find Services"
       bottomSheetContent={getBottomSheetHelper().content}
       bottomSheetHeight={getBottomSheetHelper().height}
+      onBottomSheetClose={getBottomSheetHelper().onClose}
       onPress={onFindServices}
     >
       <ServiceForm values={formValues} errors={errors} onChange={onChange} />

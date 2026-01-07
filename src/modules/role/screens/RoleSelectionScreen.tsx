@@ -33,12 +33,12 @@ const stylesFn = (Colors: ThemeColors) =>
       flex: 1,
     },
     logoContainer: {
-      flex: 0.3,
+      flex: 0.4,
       justifyContent: 'center',
       alignItems: 'center',
     },
     roleOptionContainer: {
-      flex: 0.7,
+      flex: 0.6,
     },
   });
 
